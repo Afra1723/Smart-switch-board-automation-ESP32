@@ -1,0 +1,25 @@
+# Test Observations
+
+- Date and time:4-12-2026 to 5-12-2026
+- Hardware setup:yes
+- Test procedure:yes
+- Expected result:electronic appliances accessible through mobile phone
+- Actual result:success
+- Status: PASS
+
+
+Repeat for each test. Keep failed and inconclusive results
+
+Test ID,Date,Firmware version,Setup/conditions,Procedure,Expected result,Actual observation,Status,Evidence file,Tester,Notes
+T01,,,,ESP32 startup,Controller initializes,,,NOT TESTED,,,
+T02,,,,Wi-Fi connection,ESP32 connects to configured network,,,NOT TESTED,,,
+T03,,,,Remote relay ON,Correct channel switches ON,,,NOT TESTED,,,
+T04,,,,Remote relay OFF,Correct channel switches OFF,,,NOT TESTED,,,
+T05,,,,Channel mapping,Each command controls intended channel,,,NOT TESTED,,,
+T06,,,,PIR test,Motion event detected,,,NOT TESTED,,,
+T07,,,,LDR test,Light reading/output changes,,,NOT TESTED,,,
+T08,,,,DHT11 test,Temperature/humidity readings received,,,NOT TESTED,,,
+T09,,,,INA219 test,Voltage/current readings recorded,,,NOT TESTED,,,
+T10,,,,Integrated test,Implemented functions operate together,,,NOT TESTED,,,
+T11,,,,Wi-Fi interruption,Offline behaviour matches design,,,NOT TESTED,,,
+T12,,,,Restart test,Startup state matches design,,,NOT TESTED,,,
