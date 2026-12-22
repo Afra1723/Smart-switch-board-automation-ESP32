@@ -1,0 +1,188 @@
+# Future Enhancements
+
+1. Add authenticated remote access and encrypted communication.
+2. Add a clear mobile dashboard with appliance state feedback.
+3. Record energy usage over time and provide meaningful analytics.
+4. Add voice control after secure command handling is implemented.
+5. Improve sensor calibration, filtering and fault handling.
+6. Design a durable, fire-resistant enclosure appropriate to the final electrical design.
+7. Conduct supervised evaluation in a representative residential setting after electrical safety review.
+8. Evaluate usability, reliability and performance over longer test periods.
+
+# Project Overview
+
+## Project title
+Smart Switchboard Automation System
+
+## Problem statement
+Traditional household switchboards require users to be physically present to operate switches. This can be inconvenient when a user is away from the switchboard or wants to control connected appliances remotely.
+
+## Proposed solution
+Develop an ESP32-based prototype that receives commands over Wi-Fi and controls connected relay channels. Sensor-assisted automation and monitoring are included as supporting functions where implemented.
+
+## Aim
+To design, build and validate a laboratory prototype that demonstrates remote control of selected switchboard-connected demonstration loads.
+
+## Measurable objectives
+1. Establish communication between the control interface and ESP32.
+2. Demonstrate ON and OFF control for each configured relay channel.
+3. Record command response and switching observations.
+4. Verify the operation of each sensor used in the prototype.
+5. Demonstrate integrated operation and document limitations.
+
+## Intended users
+The concept is intended for people who want convenient control of household appliances. The current prototype is a laboratory demonstrator, not a certified home-installation product.
+
+## Scope
+Included: ESP32 firmware, Wi-Fi command path, relay switching, sensor interfaces, prototype wiring, evidence and laboratory validation.
+
+Not claimed: certified electrical safety, universal compatibility with all switchboards, guaranteed energy savings, or production-ready installation.
+
+# System Requirements
+
+## Functional requirements
+- FR-01: The controller shall initialize the configured hardware interfaces.
+- FR-02: The system shall receive remote ON/OFF commands through its configured wireless interface.
+- FR-03: The controller shall map each valid command to the intended relay channel.
+- FR-04: The system shall provide a way to observe or verify the output state during testing.
+- FR-05: The firmware shall read the sensors actually integrated into the prototype.
+- FR-06: If sensor-based automation is implemented, its thresholds and actions shall be documented.
+- FR-07: If electrical monitoring is implemented, measured quantities and sensor placement shall be documented.
+
+## Non-functional requirements
+- NFR-01: The prototype should be understandable, maintainable and documented.
+- NFR-02: The system should recover predictably after a controller restart.
+- NFR-03: Network credentials must not be committed to the public repository.
+- NFR-04: Electrical connections must be suitable for the test voltage and load.
+- NFR-05: Testing must be repeatable and results recorded.
+
+## Acceptance criteria
+A requirement is considered demonstrated only when a corresponding test has been performed and evidence is linked in the test log.
+
+# Safety and Risk Considerations
+
+This is a student prototype. Treat mains electricity as hazardous.
+
+- Prefer low-voltage DC demonstration loads for public demonstrations.
+- Do not expose live mains terminals, loose conductors or relay contacts.
+- Do not use cardboard as the sole enclosure or insulation for mains-voltage circuits.
+- Any mains-voltage design, wiring, testing or installation must be reviewed and performed by a qualified person using appropriate isolation, fusing, overcurrent protection, strain relief, enclosure and earthing.
+- Verify relay contact ratings, module input compatibility, load ratings and power-supply requirements from the manufacturer's documentation.
+- Do not assume that a relay module provides adequate isolation merely because it has an optocoupler.
+- Keep Wi-Fi credentials and tokens out of source code and Git history.
+- Define a safe default relay state after startup, reset and communication loss.
+- Disconnect power before changing wiring.
+
+## Risk register
+| Risk | Possible effect | Mitigation |
+|---|---|---|
+| Incorrect relay wiring/rating | Shock, fire or equipment damage | Qualified review; verify ratings; use safe low-voltage loads |
+| Loose jumper wires | Intermittent operation/short circuit | Secure wiring and inspect before powering |
+| Incorrect sensor readings | Unwanted automation | Calibrate/adjust thresholds and test repeatedly |
+| Wi-Fi loss | Remote control unavailable | Document offline behaviour and provide safe local fallback if implemented |
+| Credentials exposed | Unauthorized access | Use placeholders and secret management |
+
+# System Architecture
+
+## High-level blocks
+1. User interface: mobile application/dashboard used in the actual build.
+2. Communication: Wi-Fi connection and the actual protocol/platform configured.
+3. Controller: ESP32 DevKit V1.
+4. Inputs: PIR, LDR, DHT11 and INA219, according to the actual wiring.
+5. Switching stage: 4-channel relay module.
+6. Outputs: LEDs or other safe demonstration loads used in the prototype.
+
+## Data and control flow
+Remote command -> wireless network -> ESP32 firmware -> relay channel -> demonstration load.
+
+Sensor -> ESP32 input/interface -> firmware rule -> optional relay action.
+
+INA219 -> ESP32 I2C interface -> voltage/current reading -> display/log, if implemented.
+
+## Architecture diagram
+```mermaid
+flowchart TD
+    A[Mobile control interface] <-->|Wi-Fi / configured protocol| B[ESP32 controller]
+    C[PIR sensor] --> B
+    D[LDR module] --> B
+    E[DHT11 sensor] --> B
+    F[INA219 monitor] <-->|I2C| B
+    B --> G[4-channel relay module]
+    G --> H[Demonstration loads]
+```
+
+Replace generic labels with the exact app, protocol, pins and loads used in the final prototype.
+
+# Testing and Validation Plan
+
+## Purpose
+This plan records evidence that the prototype operates as intended in a controlled laboratory environment. Record actual results; do not assume that an expected result occurred.
+
+## Test procedure format
+For every test, record:
+- Test ID and date
+- Hardware/firmware version
+- Setup and supply conditions
+- Procedure
+- Expected result
+- Actual observation and measured values, if applicable
+- PASS / FAIL / NOT TESTED
+- Evidence filename or video timestamp
+- Tester and notes
+
+## Test cases
+| ID | Test | Procedure | Expected result | Status |
+|---|---|---|---|---|
+| T01 | ESP32 startup | Power the controller and observe startup | Firmware initializes without an unexpected fault | TESTED |
+| T02 | Wi-Fi connection | Start the prototype within configured network range | ESP32 connects and reports connection state | TESTED |
+| T03 | Remote relay ON | Send ON command for one channel | Correct relay channel changes to ON state | TESTED |
+| T04 | Remote relay OFF | Send OFF command for the same channel | Correct relay channel changes to OFF state | TESTED |
+| T05 | Channel mapping | Repeat ON/OFF for each used channel | Each command controls its intended channel | TESTED |
+| T06 | PIR input | Move within sensor detection area | Sensor output/firmware event is observed | TESTED |
+| T07 | LDR input | Change light falling on sensor | Sensor reading/output changes as expected | TESTED |
+| T08 | DHT11 reading | Read sensor in stable indoor conditions | Plausible temperature and humidity readings are received | TESTED |
+| T09 | INA219 reading | Compare readings with a suitable reference meter/load setup | Readings are recorded and checked for plausibility | TESTED |
+| T10 | Integrated demonstration | Operate remote control and implemented sensor functions | Integrated functions behave as documented | TESTED |
+| T11 | Network interruption | Disconnect Wi-Fi during a safe test | Behaviour matches documented offline design |TESTED |
+| T12 | Restart behaviour | Restart ESP32 | Startup and default output state match the documented design | TESTED |
+
+# Technology Readiness Level 4 Assessment
+## Project target
+The Smart Switchboard Automation System targets TRL 4 by integrating the ESP32, relay switching stage, wireless command path and the sensors used in the prototype.
+
+## Evidence expected
+- Integrated prototype photograph(s).
+- Hardware connection diagram and pin mapping.
+- Firmware version used for validation.
+- Component-level test records.
+- Remote ON/OFF tests for each configured channel.
+- Sensor tests for each sensor claimed as implemented.
+- Integrated-system test records.
+- Actual video evidence, with date and test description.
+- List of failures, limitations and corrective actions.
+
+## Evidence register
+| Evidence ID | Evidence required | Repository location | Status |
+|---|---|---|---|
+| E01 | Full integrated prototype |
+| E02 | ESP32 and relay wiring | 
+| E03 | Remote ON/OFF demonstration |
+| E04 | Sensor demonstration(s) |
+| E05 | Completed test log | 
+| E06 | Circuit and pin map | 
+| E07 | Firmware used in test | 
+
+## Remote control path
+1. The ESP32 is powered using the supply used in the prototype.
+2. The firmware initializes the relay outputs and required sensor interfaces.
+3. The ESP32 connects to the configured Wi-Fi network, if available.
+4. The user operates an ON/OFF control in the actual mobile dashboard/application.
+5. The command reaches the ESP32 through the configured communication method.
+6. The firmware checks the command and updates the selected relay output.
+7. The connected demonstration load changes state.
+8. The result is verified and recorded.
+
+## Supporting sensor functions
+- PIR: detects changes in infrared radiation associated with movement. It does not identify a person.
+- LDR: its resistance changes with incident light; the module output is interpreted according to its circuit and firmware.
+- DHT11: provides temperature and relative-humidity readings within its specified operating range.
